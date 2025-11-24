@@ -1,0 +1,99 @@
+import discord
+
+from discord.ext import commands
+
+import random 
+
+# Configurazione dei permessi
+
+intents = discord.Intents.default()
+
+intents.message_content = True
+
+
+
+# Usiamo 'commands.Bot' invece di 'Client'. È fatto apposta per i comandi!
+
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+ 
+
+consigli = ["Non buttre i rifiuti per terra", "Fai attenzione ai piccoli gesti", "Ricorda che un singolo gesto può cmbiare il persorso dell'intero mondo"]
+
+lista_rifiuti = {
+
+    "bottiglietta d'acqua": "La bottiglietta d'acqua va nella plastica",
+
+    "sigarette": "Le sigarette vanno nei posacenere o nei raccoglitori di mozziconi",
+
+    "lattine": "Le lattine vanno nell'alluminio",
+
+    "batterie": "Le batterie vanno negli appositi cestini trovati nei supermercati",
+
+    "fili elettrici": "I fili elettrici vanno nei punti di raccolta",
+
+    "mascherine chirurgiche": "Le mascherine vanno nei raccoglitori di rifiuti sanitari"
+
+}
+
+ 
+
+# Evento di avvio
+
+@bot.event
+
+async def on_ready():
+
+    print(f'Bot avviato come {bot.user}')
+
+ 
+
+# Comando 1: Mostra tutto l'elenco
+
+@bot.command()
+
+async def lista(ctx):
+
+    # Creiamo un messaggio carino unendo tutte le chiavi
+
+    elenco = "Ecco cosa so smaltire:\n- " + "\n- ".join(lista_rifiuti.keys())
+
+    await ctx.send(elenco)
+
+ 
+
+# Comando 2: Chiedi di un rifiuto specifico
+
+# L'asterisco * serve a prendere anche parole con spazi (es. "bottiglietta d'acqua")
+
+@bot.command()
+
+async def bidone(ctx, *, oggetto: str):
+
+    # Convertiamo l'input in minuscolo per evitare errori se l'utente scrive "Lattine"
+
+    oggetto = oggetto.lower()
+
+    
+
+    if oggetto in lista_rifiuti:
+
+        await ctx.send(lista_rifiuti[oggetto])
+
+    else:
+
+        await ctx.send(f"Non so dove buttare '{oggetto}'. Prova a controllare la $lista.")
+
+ 
+
+@bot.command()
+
+async def consigli(ctx):
+    await ctx.send (random.choice(consigli))
+
+
+bot.run("Secret")
+
+
+
+
